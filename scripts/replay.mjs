@@ -263,6 +263,18 @@ ok(nextReq.body.postingTime === 'next' && !('scheduledAt' in nextReq.body) && !(
 const nowReq = buildRequest(mod('createPost').comm, { parameters: { content: 'text', text: 'Now "quoted" \\ text', target: 'default', when: 'now' }, connection })
 ok(JSON.stringify(nowReq.body.parts) === JSON.stringify([{ text: 'Now "quoted" \\ text' }]) && !('postingTime' in nowReq.body), 'Post now sends no time; quotes and backslashes survive the single-part JSON (request built, not sent)')
 
+// Chosen networks or accounts that map to nothing must never fall back to the default networks.
+for (const [target, empty] of [['networks', []], ['networks', ''], ['networks', undefined], ['accounts', []], ['accounts', '']]) {
+  const params = { content: 'text', text: `Make replay ${Date.now()}: empty ${target}.`, target, [target]: empty, when: 'schedule', scheduledAt: at(37, 11) }
+  const req = buildRequest(mod('createPost').comm, { parameters: params, connection })
+  const other = target === 'networks' ? 'accounts' : 'networks'
+  ok(Array.isArray(req.body[target]) && req.body[target].length === 0 && !(other in req.body), `${target} mapped to ${JSON.stringify(empty) ?? 'nothing'} sends ${target}: [] (not the default networks)`)
+}
+const emptyNets = track(await runModule('createPost', { content: 'text', text: `Make replay ${Date.now()}: empty networks.`, target: 'networks', networks: [], when: 'schedule', scheduledAt: at(37, 11) }))
+expectError(emptyNets, 'DataError', 'Create a post with chosen networks that map to nothing')
+const defaultReq = buildRequest(mod('createPost').comm, { parameters: { content: 'text', text: 'x', target: 'default', networks: ['x'], accounts: ['a'], when: 'now' }, connection })
+ok(!('networks' in defaultReq.body) && !('accounts' in defaultReq.body), 'Default networks sends neither networks nor accounts, even with stale values')
+
 const tooLong = await runModule('createPost', { content: 'text', text: 'x'.repeat(400), target: 'networks', networks: ['x'], when: 'schedule', scheduledAt: at(37) })
 expectError(tooLong, 'DataError', 'Create a post over the X character limit')
 
@@ -279,6 +291,10 @@ ok(all.bundles.length === 3 && all.pages.length === 3 && all.pages.slice(1).ever
 ok(new Set(all.bundles.map((b) => b.id)).size === 3, 'no post repeats across pages')
 const ranged = await runModule('searchPosts', { from: at(34, 0), to: at(40, 0), limit: 10 })
 ok(ranged.bundles.every((b) => b.scheduledAt >= at(34, 0) && b.scheduledAt < at(40, 0)), `Search posts with From and To: ${ranged.bundles.length} post(s) in range`)
+const noLimit = await runModule('searchPosts', { status: ['scheduled'] }, { pageSize: 1 })
+ok(!noLimit.error && noLimit.bundles.length >= 3 && noLimit.pages.length > 3, `Search posts with Limit left empty returns every match: ${noLimit.bundles.length} post(s) over ${noLimit.pages.length} pages`)
+const spaced = await runModule('getPost', { postId: `${id}/cancel` })
+ok(spaced.request.url.endsWith(encodeURIComponent(`${id}/cancel`)) && spaced.error?.type === 'DataError', `A mapped post ID with a slash stays one path segment (${spaced.error?.message ?? 'no error'})`)
 const none = await runModule('searchPosts', { status: ['missed'], limit: 10 })
 ok(!none.error && none.bundles.length === 0, 'Search posts with no matches returns no bundles')
 

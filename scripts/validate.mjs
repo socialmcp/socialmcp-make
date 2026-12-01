@@ -251,6 +251,11 @@ for (const [name, m] of Object.entries(app.components.module)) {
 
   if (['search', 'trigger'].includes(m.moduleType)) {
     if (!names.has('limit')) err(w, 'search and trigger modules need a limit parameter')
+    const limitParam = [...statics, ...mappables].find((p) => p.name === 'limit')
+    // Make's review: a search's limit is optional (empty returns everything); a polling trigger's is required.
+    if (limitParam && m.moduleType === 'search' && limitParam.required) err(w, 'a search module\'s limit must not be required')
+    if (limitParam && m.moduleType === 'trigger' && !limitParam.required) err(w, 'a trigger\'s limit must be required')
+    if (limitParam?.advanced) err(w, 'limit must not be advanced')
     if (comm.response?.limit !== '{{parameters.limit}}') err(w, 'response.limit must be {{parameters.limit}}')
     if (!comm.response?.iterate) err(w, 'needs response.iterate')
   }
@@ -264,6 +269,10 @@ for (const [name, m] of Object.entries(app.components.module)) {
       checkIml(`${w} epoch`, ep, { kind: 'module', paramNames: names })
     }
   }
+
+  // A mapped ID with a space, slash or ? must not change the path it is sent to.
+  for (const raw of comm.url.match(/\{\{[^}]+\}\}/g) ?? [])
+    if (!/^\{\{encodeURL\(parameters\.[A-Za-z]+\)\}\}$/.test(raw) && m.moduleType !== 'universal') err(w, `path value ${raw} must be wrapped in encodeURL()`)
 
   if (m.moduleType !== 'universal') {
     const url = comm.url.replace(/\{\{[^}]+\}\}/g, 'X')
@@ -280,6 +289,20 @@ for (const [name, m] of Object.entries(app.components.module)) {
         if (!schema) err(w, `${op.method} ${op.path} takes no ${wanted} body`)
         else for (const k of Object.keys(comm.body)) if (!(k in (schema.properties ?? {}))) err(w, `body field ${k} is not in the ${wanted} schema`)
       }
+      // Array limits on per-network versions follow the API (LinkedIn takes up to 20 images, others 10).
+      const bodySchema = resolveSchema(op.op.requestBody?.content?.['application/json']?.schema)
+      const overridesParam = mappables.find((p) => p.name === 'overrides')
+      const overridesSchema = bodySchema?.properties?.overrides?.properties
+      if (overridesParam && overridesSchema)
+        for (const net of overridesParam.spec) {
+          const s = overridesSchema[net.name]
+          if (!s) { err(w, `overrides.${net.name} is not in the API`); continue }
+          if (s.maxItems !== undefined && net.validate?.maxItems !== s.maxItems) err(w, `overrides.${net.name} allows ${net.validate?.maxItems} parts; the API allows ${s.maxItems}`)
+          const item = s.items?.allOf ? s.items.allOf.map(resolveSchema) : [resolveSchema(s.items)]
+          const apiMax = item.map((x) => x?.properties?.mediaIds?.maxItems).filter((x) => x !== undefined).pop()
+          const ours = net.spec.find((x) => x.name === 'mediaIds')?.validate?.maxItems
+          if (apiMax !== undefined && ours !== apiMax) err(w, `overrides.${net.name} media IDs allow ${ours}; the API allows ${apiMax}`)
+        }
       const success = Object.keys(op.op.responses).find((s) => s.startsWith('2'))
       const respSchema = resolveSchema(op.op.responses[success]?.content?.['application/json']?.schema)
       if (respSchema && comm.response?.iterate) {

@@ -5,7 +5,7 @@
 		"label": "Content",
 		"required": true,
 		"default": "text",
-		"help": "A **Single post**, or a **Thread** of several parts. Networks that don’t take threads get the first part.",
+		"help": "A **Single post**, or a **Thread** of several parts. Networks that don’t take threads (like LinkedIn) get the parts combined into one post, or only the first part if you chose that in SocialMCP Settings.",
 		"options": [
 			{
 				"label": "Single post",
@@ -70,7 +70,7 @@
 								"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 							}
 						],
-						"help": "One item per post in the thread, up to 25. Networks that don’t take threads (like LinkedIn) get the first part only."
+						"help": "One item per post in the thread, up to 25. Networks that don’t take threads (like LinkedIn) get the parts combined into one post, or only the first part if you chose that in SocialMCP Settings."
 					}
 				]
 			}
@@ -231,7 +231,7 @@
 							"label": "Media ID"
 						},
 						"validate": {
-							"maxItems": 10
+							"maxItems": 20
 						},
 						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 					}
@@ -380,6 +380,6 @@
 		"validate": {
 			"max": 100
 		},
-		"help": "Sending the same key again returns the first post instead of posting twice. If empty, the module makes one from this module’s input and today’s date, so a retried bundle never posts twice, and the same post to the same place is made once a day. To post the same text twice in a day, map something unique here, like the ID of the record that started the scenario."
+		"help": "Sending the same key again returns the first post instead of posting twice. If empty, the module makes one from this module’s input and today’s date, so a retried bundle never posts twice, and the same post to the same place is made once a day. To post the same text twice in a day, map something unique here, like the ID of the record that started the scenario. A key is used once: sending it again returns the first post, even if that post was canceled or failed."
 	}
 ]

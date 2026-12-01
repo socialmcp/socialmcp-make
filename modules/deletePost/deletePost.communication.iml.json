@@ -1,5 +1,5 @@
 {
-	"url": "/posts/{{parameters.postId}}",
+	"url": "/posts/{{encodeURL(parameters.postId)}}",
 	"method": "DELETE",
 	"qs": {
 		"fromNetworks": "{{if(parameters.fromNetworks, 'true', 'false')}}"

@@ -78,7 +78,7 @@
 								"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 							}
 						],
-						"help": "One item per post in the thread, up to 25. Networks that don’t take threads (like LinkedIn) get the first part only."
+						"help": "One item per post in the thread, up to 25. Networks that don’t take threads (like LinkedIn) get the parts combined into one post, or only the first part if you chose that in SocialMCP Settings."
 					}
 				]
 			}
@@ -189,7 +189,7 @@
 							"label": "Media ID"
 						},
 						"validate": {
-							"maxItems": 10
+							"maxItems": 20
 						},
 						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 					}

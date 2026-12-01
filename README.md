@@ -59,9 +59,12 @@ or another post on that account too close in time), which Make waiting and retry
   goes in by link (**Upload media from a URL**, which takes Dropbox and Google Drive share links as they
   are). **Upload media** takes images up to 5 MB. **Make an API call** can start an upload, but can't send
   the parts.
-- **Watch posts** dates each post by when it went out (`publishedAt`), or its scheduled time for failed and
-  missed posts. A post that fails hours after its time, after SocialMCP's own retries, can be dated before
-  posts already seen and be skipped.
+- **Watch posts** dates each post by `publishedAt` (when its *first* network took it), or its scheduled
+  time for failed and missed posts, because the API has no time for when a post reached its final status.
+  A post that reaches its outcome after a later post was already seen is dated before it and skipped: a
+  failure after SocialMCP's own retries (up to about 40 minutes, longer for network limits), a missed
+  post, or a post on several networks where one network is still retrying. Fixing this needs the API to
+  return when a post's status last changed (for example `updatedAt`), which the trigger would then use.
 - TikTok settings and other dashboard-only calls aren't in the app.
 
 ## Layout

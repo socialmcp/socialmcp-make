@@ -3,8 +3,8 @@
 	"method": "POST",
 	"body": {
 		"parts": "{{if(parameters.content == 'thread', parameters.parts, parseJSON('[{\"text\":' + createJSON(ifempty(parameters.text, '')) + if(length(ifempty(parameters.mediaIds, '')) > 0, ',\"mediaIds\":' + createJSON(parameters.mediaIds), '') + '}]'))}}",
-		"networks": "{{parameters.networks}}",
-		"accounts": "{{parameters.accounts}}",
+		"networks": "{{if(parameters.target == 'networks', ifempty(parameters.networks, parseJSON('[]')), undefined)}}",
+		"accounts": "{{if(parameters.target == 'accounts', ifempty(parameters.accounts, parseJSON('[]')), undefined)}}",
 		"scheduledAt": "{{parameters.scheduledAt}}",
 		"postingTime": "{{if(parameters.when == 'next', 'next', parameters.postingTime)}}",
 		"overrides": "{{parameters.overrides}}",

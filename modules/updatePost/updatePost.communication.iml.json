@@ -1,5 +1,5 @@
 {
-	"url": "/posts/{{parameters.postId}}",
+	"url": "/posts/{{encodeURL(parameters.postId)}}",
 	"method": "PATCH",
 	"body": {
 		"parts": "{{if(parameters.content == 'thread', parameters.parts, if(parameters.content == 'text', parseJSON('[{\"text\":' + createJSON(ifempty(parameters.text, '')) + if(length(ifempty(parameters.mediaIds, '')) > 0, ',\"mediaIds\":' + createJSON(parameters.mediaIds), '') + '}]'), undefined))}}",

@@ -1,5 +1,5 @@
 {
-	"url": "/posts/{{parameters.postId}}/cancel",
+	"url": "/posts/{{encodeURL(parameters.postId)}}/cancel",
 	"method": "POST",
 	"response": {
 		"output": "{{body}}"

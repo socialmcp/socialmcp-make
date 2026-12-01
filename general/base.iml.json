@@ -37,7 +37,7 @@
 			},
 			"429": {
 				"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}",
-				"type": "RateLimitError"
+				"type": "RuntimeError"
 			},
 			"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}"
 		}

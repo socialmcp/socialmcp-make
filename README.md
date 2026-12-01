@@ -49,8 +49,9 @@ map something unique into **Idempotency key** (the ID of the row or record that 
 
 SocialMCP errors (`{ "error": { "code", "message" } }`) show in Make as `[status] message (code)`, with
 Make's error types: 400, 404, 410, 413, 415 and 422 are `DataError` (the bundle can be stored and fixed
-with **Store incomplete executions**), 401 is `InvalidAccessTokenError` (the key was deleted), 429 is
-`RateLimitError` (a posting limit), 5xx stay `ConnectionError`, and the rest (403, 409) `RuntimeError`.
+with **Store incomplete executions**), 401 is `InvalidAccessTokenError` (the key was deleted), 5xx stay
+`ConnectionError`, and the rest `RuntimeError`, including 429: it means a posting limit (the day's limit,
+or another post on that account too close in time), which Make waiting and retrying can't fix.
 
 ### Limits
 

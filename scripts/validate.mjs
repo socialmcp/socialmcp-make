@@ -176,7 +176,9 @@ if (!base.baseUrl?.startsWith('https://')) err('base', 'baseUrl must be https')
 if (!base.log?.sanitize?.includes('request.headers.authorization')) err('base', 'must sanitize the Authorization header')
 if (!base.response?.error?.message) err('base', 'needs response.error.message')
 if ('type' in (base.response?.error ?? {})) err('base', 'a top-level error type would replace Make\'s defaults (429 RateLimitError, 5xx ConnectionError)')
-if (base.response?.error?.['429']?.type !== 'RateLimitError') err('base', '429 must map to RateLimitError')
+// Our 429 is a posting limit (daily, or too close to another post). Make's RateLimitError would pause the
+// scenario and retry, which can't help, so it stops the run as a RuntimeError instead.
+if (base.response?.error?.['429']?.type !== 'RuntimeError') err('base', '429 must map to RuntimeError (a posting limit, not a rate limit to wait out)')
 if (base.response?.error?.['401']?.type !== 'InvalidAccessTokenError') err('base', '401 must map to InvalidAccessTokenError')
 if (base.headers?.['X-SocialMCP-Client'] !== 'make/1') err('base', 'X-SocialMCP-Client must be make/1')
 checkIml('base', base, { kind: 'base' })

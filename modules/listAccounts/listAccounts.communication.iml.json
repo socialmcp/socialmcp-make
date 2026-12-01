@@ -1,0 +1,9 @@
+{
+	"url": "/accounts",
+	"method": "GET",
+	"response": {
+		"iterate": "{{body.accounts}}",
+		"output": "{{item}}",
+		"limit": "{{parameters.limit}}"
+	}
+}

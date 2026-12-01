@@ -1,0 +1,12 @@
+{
+	"url": "/accounts",
+	"method": "GET",
+	"response": {
+		"iterate": "{{body.accounts}}",
+		"output": {
+			"label": "{{ifempty(item.displayName, item.username) + if(item.username, ' @' + item.username, '') + ' (' + item.network + ')'}}",
+			"value": "{{item.id}}"
+		},
+		"limit": 500
+	}
+}

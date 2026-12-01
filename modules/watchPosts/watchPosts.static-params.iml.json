@@ -1,0 +1,43 @@
+[
+	{
+		"name": "statuses",
+		"type": "select",
+		"label": "Watch for",
+		"multiple": true,
+		"required": true,
+		"default": [
+			"published"
+		],
+		"options": [
+			{
+				"label": "Published",
+				"value": "published"
+			},
+			{
+				"label": "Partly published",
+				"value": "partial"
+			},
+			{
+				"label": "Failed",
+				"value": "failed"
+			},
+			{
+				"label": "Missed",
+				"value": "missed"
+			}
+		],
+		"help": "Which outcomes start the scenario. **Partly published** means it went live on some networks but not all."
+	},
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Limit",
+		"required": true,
+		"default": 10,
+		"validate": {
+			"min": 1,
+			"max": 3200
+		},
+		"help": "The most posts to return in one run."
+	}
+]

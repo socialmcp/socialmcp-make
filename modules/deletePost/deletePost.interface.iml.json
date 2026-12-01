@@ -1,0 +1,62 @@
+[
+	{
+		"name": "id",
+		"type": "text",
+		"label": "Post ID"
+	},
+	{
+		"name": "deleted",
+		"type": "boolean",
+		"label": "Deleted"
+	},
+	{
+		"name": "deletedFrom",
+		"type": "array",
+		"label": "Deleted from",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "network",
+					"type": "text",
+					"label": "Network"
+				},
+				{
+					"name": "accountId",
+					"type": "text",
+					"label": "Account ID"
+				},
+				{
+					"name": "url",
+					"type": "url",
+					"label": "URL"
+				}
+			]
+		}
+	},
+	{
+		"name": "stillLive",
+		"type": "array",
+		"label": "Still live",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "network",
+					"type": "text",
+					"label": "Network"
+				},
+				{
+					"name": "accountId",
+					"type": "text",
+					"label": "Account ID"
+				},
+				{
+					"name": "url",
+					"type": "url",
+					"label": "URL"
+				}
+			]
+		}
+	}
+]

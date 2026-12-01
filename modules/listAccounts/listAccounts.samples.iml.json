@@ -1,0 +1,27 @@
+{
+	"id": "acc_9q4x8r1t5v3w6y0z7k2m",
+	"network": "x",
+	"username": "yourname",
+	"displayName": "Your Name",
+	"avatarUrl": "https://pbs.twimg.com/profile_images/1/avatar.jpg",
+	"status": "active",
+	"tokenExpiresAt": null,
+	"connectedAt": "2026-11-02T10:15:00.000Z",
+	"x": {
+		"subscription": null,
+		"longPosts": "auto",
+		"allowsLongPosts": false
+	},
+	"postingTimes": [
+		{
+			"time": "09:00",
+			"days": [
+				"mon",
+				"tue",
+				"wed",
+				"thu",
+				"fri"
+			]
+		}
+	]
+}

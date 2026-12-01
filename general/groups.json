@@ -1,0 +1,36 @@
+[
+	{
+		"label": "Posts",
+		"modules": [
+			"watchPosts",
+			"createPost",
+			"getPost",
+			"updatePost",
+			"cancelPost",
+			"retryPost",
+			"deletePost",
+			"searchPosts"
+		]
+	},
+	{
+		"label": "Media",
+		"modules": [
+			"uploadMedia",
+			"uploadMediaFromUrl"
+		]
+	},
+	{
+		"label": "Accounts and posting slots",
+		"modules": [
+			"listAccounts",
+			"listNetworks",
+			"listOpenPostingSlots"
+		]
+	},
+	{
+		"label": "Other",
+		"modules": [
+			"makeApiCall"
+		]
+	}
+]

@@ -1,0 +1,11 @@
+[
+	{
+		"name": "postId",
+		"type": "select",
+		"label": "Post ID",
+		"required": true,
+		"options": "rpc://listPosts",
+		"mappable": true,
+		"help": "The failed or missed post to retry."
+	}
+]

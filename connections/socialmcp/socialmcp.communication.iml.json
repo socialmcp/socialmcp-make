@@ -1,0 +1,27 @@
+{
+	"url": "https://getsocialmcp.com/api/v1/me",
+	"method": "GET",
+	"headers": {
+		"Authorization": "Bearer {{parameters.apiKey}}",
+		"Accept": "application/json",
+		"X-SocialMCP-Client": "make/1"
+	},
+	"response": {
+		"metadata": {
+			"type": "email",
+			"value": "{{body.user.email}}"
+		},
+		"uid": "{{body.user.id}}",
+		"error": {
+			"401": {
+				"message": "[{{statusCode}}] {{ifempty(body.error.message, 'The API key is wrong or was deleted. Create a new one in SocialMCP under Settings, Developers.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}"
+			},
+			"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}"
+		}
+	},
+	"log": {
+		"sanitize": [
+			"request.headers.authorization"
+		]
+	}
+}

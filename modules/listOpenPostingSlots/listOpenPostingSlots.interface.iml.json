@@ -1,0 +1,15 @@
+[
+	{
+		"name": "at",
+		"type": "date",
+		"label": "Time"
+	},
+	{
+		"name": "accountIds",
+		"type": "array",
+		"label": "Account IDs",
+		"spec": {
+			"type": "text"
+		}
+	}
+]

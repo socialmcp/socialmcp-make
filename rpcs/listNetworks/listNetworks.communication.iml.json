@@ -1,0 +1,12 @@
+{
+	"url": "/networks",
+	"method": "GET",
+	"response": {
+		"iterate": "{{body.networks}}",
+		"output": {
+			"label": "{{item.name}}",
+			"value": "{{item.id}}"
+		},
+		"limit": 100
+	}
+}

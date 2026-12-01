@@ -1,0 +1,385 @@
+[
+	{
+		"name": "content",
+		"type": "select",
+		"label": "Content",
+		"required": true,
+		"default": "text",
+		"help": "A **Single post**, or a **Thread** of several parts. Networks that don’t take threads get the first part.",
+		"options": [
+			{
+				"label": "Single post",
+				"value": "text",
+				"nested": [
+					{
+						"name": "text",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"required": true,
+						"help": "What to post. SocialMCP checks the length for every network before accepting it."
+					},
+					{
+						"name": "mediaIds",
+						"type": "array",
+						"label": "Media IDs",
+						"spec": {
+							"type": "text",
+							"label": "Media ID"
+						},
+						"validate": {
+							"maxItems": 10
+						},
+						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
+					}
+				]
+			},
+			{
+				"label": "Thread",
+				"value": "thread",
+				"nested": [
+					{
+						"name": "parts",
+						"type": "array",
+						"label": "Thread parts",
+						"required": true,
+						"validate": {
+							"minItems": 1,
+							"maxItems": 25
+						},
+						"spec": [
+							{
+								"name": "text",
+								"type": "text",
+								"label": "Text",
+								"multiline": true,
+								"required": true,
+								"help": "The text of this part of the thread."
+							},
+							{
+								"name": "mediaIds",
+								"type": "array",
+								"label": "Media IDs",
+								"spec": {
+									"type": "text",
+									"label": "Media ID"
+								},
+								"validate": {
+									"maxItems": 10
+								},
+								"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
+							}
+						],
+						"help": "One item per post in the thread, up to 25. Networks that don’t take threads (like LinkedIn) get the first part only."
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "target",
+		"type": "select",
+		"label": "Post to",
+		"required": true,
+		"default": "default",
+		"help": "Where to post. **Default networks** are the ones set in SocialMCP Settings.",
+		"options": [
+			{
+				"label": "Default networks",
+				"value": "default"
+			},
+			{
+				"label": "Networks",
+				"value": "networks",
+				"nested": [
+					{
+						"name": "networks",
+						"type": "select",
+						"label": "Networks",
+						"multiple": true,
+						"required": true,
+						"options": "rpc://listNetworks",
+						"help": "Posts to every connected account on these networks. When mapping, use network IDs such as `x` or `linkedin`."
+					}
+				]
+			},
+			{
+				"label": "Accounts",
+				"value": "accounts",
+				"nested": [
+					{
+						"name": "accounts",
+						"type": "select",
+						"label": "Account IDs",
+						"multiple": true,
+						"required": true,
+						"options": "rpc://listAccounts",
+						"help": "The connected accounts to post to."
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "when",
+		"type": "select",
+		"label": "When",
+		"required": true,
+		"default": "now",
+		"help": "**Next posting slot** puts the post in each account’s next open slot from your SocialMCP posting slots.",
+		"options": [
+			{
+				"label": "Now",
+				"value": "now"
+			},
+			{
+				"label": "At a time",
+				"value": "schedule",
+				"nested": [
+					{
+						"name": "scheduledAt",
+						"type": "date",
+						"label": "Time",
+						"required": true,
+						"help": "When to post, for example `2026-12-24T09:00:00Z`."
+					}
+				]
+			},
+			{
+				"label": "Next posting slot",
+				"value": "next"
+			},
+			{
+				"label": "A posting slot",
+				"value": "slot",
+				"nested": [
+					{
+						"name": "postingTime",
+						"type": "select",
+						"label": "Posting slot",
+						"required": true,
+						"options": "rpc://listOpenPostingSlots",
+						"help": "One of your open posting slots in the next 30 days. When mapping, use the **Time** of a slot from the **List open posting slots** module."
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "overrides",
+		"type": "collection",
+		"label": "Per-network versions",
+		"advanced": true,
+		"help": "A network’s own version of the post, used instead of the content above on that network.",
+		"spec": [
+			{
+				"name": "x",
+				"type": "array",
+				"label": "X",
+				"validate": {
+					"minItems": 1,
+					"maxItems": 25
+				},
+				"spec": [
+					{
+						"name": "text",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"required": true,
+						"help": "The text for X."
+					},
+					{
+						"name": "mediaIds",
+						"type": "array",
+						"label": "Media IDs",
+						"spec": {
+							"type": "text",
+							"label": "Media ID"
+						},
+						"validate": {
+							"maxItems": 10
+						},
+						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
+					}
+				],
+				"help": "One item per post in the thread on X."
+			},
+			{
+				"name": "linkedin",
+				"type": "array",
+				"label": "LinkedIn",
+				"validate": {
+					"minItems": 1,
+					"maxItems": 1
+				},
+				"spec": [
+					{
+						"name": "text",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"required": true,
+						"help": "The text for LinkedIn."
+					},
+					{
+						"name": "mediaIds",
+						"type": "array",
+						"label": "Media IDs",
+						"spec": {
+							"type": "text",
+							"label": "Media ID"
+						},
+						"validate": {
+							"maxItems": 10
+						},
+						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
+					}
+				],
+				"help": "LinkedIn takes a single post: add one item."
+			},
+			{
+				"name": "facebook",
+				"type": "array",
+				"label": "Facebook",
+				"validate": {
+					"minItems": 1,
+					"maxItems": 1
+				},
+				"spec": [
+					{
+						"name": "text",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"required": true,
+						"help": "The text for Facebook."
+					},
+					{
+						"name": "mediaIds",
+						"type": "array",
+						"label": "Media IDs",
+						"spec": {
+							"type": "text",
+							"label": "Media ID"
+						},
+						"validate": {
+							"maxItems": 10
+						},
+						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
+					}
+				],
+				"help": "Facebook takes a single post: add one item."
+			},
+			{
+				"name": "instagram",
+				"type": "array",
+				"label": "Instagram",
+				"validate": {
+					"minItems": 1,
+					"maxItems": 1
+				},
+				"spec": [
+					{
+						"name": "text",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"required": true,
+						"help": "The text for Instagram."
+					},
+					{
+						"name": "mediaIds",
+						"type": "array",
+						"label": "Media IDs",
+						"spec": {
+							"type": "text",
+							"label": "Media ID"
+						},
+						"validate": {
+							"maxItems": 10
+						},
+						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
+					}
+				],
+				"help": "Instagram takes a single post: add one item."
+			},
+			{
+				"name": "threads",
+				"type": "array",
+				"label": "Threads",
+				"validate": {
+					"minItems": 1,
+					"maxItems": 25
+				},
+				"spec": [
+					{
+						"name": "text",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"required": true,
+						"help": "The text for Threads."
+					},
+					{
+						"name": "mediaIds",
+						"type": "array",
+						"label": "Media IDs",
+						"spec": {
+							"type": "text",
+							"label": "Media ID"
+						},
+						"validate": {
+							"maxItems": 10
+						},
+						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
+					}
+				],
+				"help": "One item per post in the thread on Threads."
+			},
+			{
+				"name": "tiktok",
+				"type": "array",
+				"label": "TikTok",
+				"validate": {
+					"minItems": 1,
+					"maxItems": 1
+				},
+				"spec": [
+					{
+						"name": "text",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"required": true,
+						"help": "The text for TikTok."
+					},
+					{
+						"name": "mediaIds",
+						"type": "array",
+						"label": "Media IDs",
+						"spec": {
+							"type": "text",
+							"label": "Media ID"
+						},
+						"validate": {
+							"maxItems": 10
+						},
+						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
+					}
+				],
+				"help": "TikTok takes a single post: add one item."
+			}
+		]
+	},
+	{
+		"name": "idempotencyKey",
+		"type": "text",
+		"label": "Idempotency key",
+		"advanced": true,
+		"validate": {
+			"max": 100
+		},
+		"help": "Sending the same key again returns the first post instead of posting twice. If empty, the module makes one from this module’s input and today’s date, so a retried bundle never posts twice, and the same post to the same place is made once a day. To post the same text twice in a day, map something unique here, like the ID of the record that started the scenario."
+	}
+]

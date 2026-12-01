@@ -1,0 +1,9 @@
+{
+	"response": {
+		"limit": 300,
+		"output": {
+			"label": "{{substring(item.parts[1].text, 0, 60) + ' (' + item.status + ')'}}",
+			"date": "{{ifempty(item.publishedAt, item.scheduledAt)}}"
+		}
+	}
+}

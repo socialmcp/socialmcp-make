@@ -1,0 +1,16 @@
+{
+	"url": "/posts",
+	"method": "POST",
+	"body": {
+		"parts": "{{if(parameters.content == 'thread', parameters.parts, parseJSON('[{\"text\":' + createJSON(ifempty(parameters.text, '')) + if(length(ifempty(parameters.mediaIds, '')) > 0, ',\"mediaIds\":' + createJSON(parameters.mediaIds), '') + '}]'))}}",
+		"networks": "{{parameters.networks}}",
+		"accounts": "{{parameters.accounts}}",
+		"scheduledAt": "{{parameters.scheduledAt}}",
+		"postingTime": "{{if(parameters.when == 'next', 'next', parameters.postingTime)}}",
+		"overrides": "{{parameters.overrides}}",
+		"idempotencyKey": "{{ifempty(parameters.idempotencyKey, 'make-' + sha256(createJSON(parameters) + formatDate(now, 'YYYY-MM-DD')))}}"
+	},
+	"response": {
+		"output": "{{body}}"
+	}
+}

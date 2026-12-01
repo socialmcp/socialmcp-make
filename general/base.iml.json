@@ -1,0 +1,50 @@
+{
+	"baseUrl": "https://getsocialmcp.com/api/v1",
+	"headers": {
+		"Authorization": "Bearer {{connection.apiKey}}",
+		"Accept": "application/json",
+		"X-SocialMCP-Client": "make/1"
+	},
+	"response": {
+		"error": {
+			"400": {
+				"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}",
+				"type": "DataError"
+			},
+			"401": {
+				"message": "[{{statusCode}}] {{ifempty(body.error.message, 'The API key is wrong or was deleted. Create a new one in SocialMCP under Settings, Developers.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}",
+				"type": "InvalidAccessTokenError"
+			},
+			"404": {
+				"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}",
+				"type": "DataError"
+			},
+			"410": {
+				"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}",
+				"type": "DataError"
+			},
+			"413": {
+				"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}",
+				"type": "DataError"
+			},
+			"415": {
+				"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}",
+				"type": "DataError"
+			},
+			"422": {
+				"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}",
+				"type": "DataError"
+			},
+			"429": {
+				"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}",
+				"type": "RateLimitError"
+			},
+			"message": "[{{statusCode}}] {{ifempty(body.error.message, 'SocialMCP returned an unexpected response.')}}{{if(body.error.code, ' (' + body.error.code + ')', '')}}"
+		}
+	},
+	"log": {
+		"sanitize": [
+			"request.headers.authorization"
+		]
+	}
+}

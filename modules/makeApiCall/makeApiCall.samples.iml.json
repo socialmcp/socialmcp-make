@@ -1,0 +1,12 @@
+{
+	"body": {
+		"user": {
+			"id": "usr_8f2k9q",
+			"name": "Your Name"
+		}
+	},
+	"headers": {
+		"content-type": "application/json"
+	},
+	"statusCode": 200
+}

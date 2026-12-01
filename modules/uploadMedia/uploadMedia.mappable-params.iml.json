@@ -1,0 +1,27 @@
+[
+	{
+		"name": "fileName",
+		"type": "filename",
+		"label": "File name",
+		"required": true,
+		"semantic": "file:name",
+		"help": "The image’s file name, for example `screenshot.png`. For videos, use **Upload media from a URL**."
+	},
+	{
+		"name": "data",
+		"type": "buffer",
+		"label": "Data",
+		"required": true,
+		"semantic": "file:data",
+		"help": "The image itself, up to 5 MB."
+	},
+	{
+		"name": "alt",
+		"type": "text",
+		"label": "Alt text",
+		"validate": {
+			"max": 1000
+		},
+		"help": "What the image shows, for people who can’t see it."
+	}
+]

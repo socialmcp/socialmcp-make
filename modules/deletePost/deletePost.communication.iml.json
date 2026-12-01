@@ -1,0 +1,15 @@
+{
+	"url": "/posts/{{parameters.postId}}",
+	"method": "DELETE",
+	"qs": {
+		"fromNetworks": "{{if(parameters.fromNetworks, 'true', 'false')}}"
+	},
+	"response": {
+		"output": {
+			"id": "{{parameters.postId}}",
+			"deleted": "{{body.deleted}}",
+			"deletedFrom": "{{body.deletedFrom}}",
+			"stillLive": "{{body.stillLive}}"
+		}
+	}
+}

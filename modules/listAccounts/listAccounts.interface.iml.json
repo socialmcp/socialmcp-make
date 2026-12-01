@@ -1,0 +1,87 @@
+[
+	{
+		"name": "id",
+		"type": "text",
+		"label": "Account ID"
+	},
+	{
+		"name": "network",
+		"type": "text",
+		"label": "Network"
+	},
+	{
+		"name": "username",
+		"type": "text",
+		"label": "Username"
+	},
+	{
+		"name": "displayName",
+		"type": "text",
+		"label": "Display name"
+	},
+	{
+		"name": "avatarUrl",
+		"type": "url",
+		"label": "Avatar URL"
+	},
+	{
+		"name": "status",
+		"type": "text",
+		"label": "Status"
+	},
+	{
+		"name": "tokenExpiresAt",
+		"type": "date",
+		"label": "Token expires at"
+	},
+	{
+		"name": "connectedAt",
+		"type": "date",
+		"label": "Connected at"
+	},
+	{
+		"name": "x",
+		"type": "collection",
+		"label": "X settings",
+		"spec": [
+			{
+				"name": "subscription",
+				"type": "text",
+				"label": "Subscription"
+			},
+			{
+				"name": "longPosts",
+				"type": "text",
+				"label": "Long posts"
+			},
+			{
+				"name": "allowsLongPosts",
+				"type": "boolean",
+				"label": "Allows long posts"
+			}
+		]
+	},
+	{
+		"name": "postingTimes",
+		"type": "array",
+		"label": "Posting slots",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "time",
+					"type": "text",
+					"label": "Time"
+				},
+				{
+					"name": "days",
+					"type": "array",
+					"label": "Days",
+					"spec": {
+						"type": "text"
+					}
+				}
+			]
+		}
+	}
+]

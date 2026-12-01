@@ -1,0 +1,21 @@
+{
+	"url": "/posts",
+	"method": "GET",
+	"qs": {
+		"limit": 100
+	},
+	"response": {
+		"iterate": "{{body.posts}}",
+		"output": {
+			"label": "{{substring(item.parts[1].text, 0, 60) + ' (' + item.status + ', ' + formatDate(item.scheduledAt, 'D MMM YYYY HH:mm') + ')'}}",
+			"value": "{{item.id}}"
+		},
+		"limit": 300
+	},
+	"pagination": {
+		"qs": {
+			"cursor": "{{body.nextCursor}}"
+		},
+		"condition": "{{body.nextCursor}}"
+	}
+}

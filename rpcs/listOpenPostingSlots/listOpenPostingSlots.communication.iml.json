@@ -1,0 +1,16 @@
+{
+	"url": "/posting-times/open",
+	"method": "GET",
+	"qs": {
+		"from": "{{formatDate(now, 'YYYY-MM-DDTHH:mm:ssZ')}}",
+		"to": "{{formatDate(addDays(now, 30), 'YYYY-MM-DDTHH:mm:ssZ')}}"
+	},
+	"response": {
+		"iterate": "{{body.open}}",
+		"output": {
+			"label": "{{formatDate(item.at, 'ddd D MMM YYYY, HH:mm') + ' (' + length(item.accountIds) + if(length(item.accountIds) == 1, ' account', ' accounts') + ')'}}",
+			"value": "{{item.at}}"
+		},
+		"limit": 300
+	}
+}

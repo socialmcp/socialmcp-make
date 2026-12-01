@@ -1,0 +1,299 @@
+{
+	"fileVersion": 1,
+	"generalCodeFiles": {
+		"base": "general/base.iml.json",
+		"common": null,
+		"readme": "general/readme.md",
+		"groups": "general/groups.json"
+	},
+	"components": {
+		"connection": {
+			"socialmcp": {
+				"label": "SocialMCP",
+				"connectionType": "basic",
+				"codeFiles": {
+					"communication": "connections/socialmcp/socialmcp.communication.iml.json",
+					"params": "connections/socialmcp/socialmcp.params.iml.json",
+					"common": null
+				}
+			}
+		},
+		"module": {
+			"watchPosts": {
+				"label": "Watch posts",
+				"description": "Triggers when a post goes live, partly goes live, fails or is missed.",
+				"moduleType": "trigger",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/watchPosts/watchPosts.communication.iml.json",
+					"staticParams": "modules/watchPosts/watchPosts.static-params.iml.json",
+					"mappableParams": "modules/watchPosts/watchPosts.mappable-params.iml.json",
+					"interface": "modules/watchPosts/watchPosts.interface.iml.json",
+					"samples": "modules/watchPosts/watchPosts.samples.iml.json",
+					"scope": null,
+					"epoch": "modules/watchPosts/watchPosts.epoch.iml.json"
+				}
+			},
+			"createPost": {
+				"label": "Create a post",
+				"description": "Posts now, at a time, or in your next posting slot, on your networks or chosen accounts.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/createPost/createPost.communication.iml.json",
+					"staticParams": "modules/createPost/createPost.static-params.iml.json",
+					"mappableParams": "modules/createPost/createPost.mappable-params.iml.json",
+					"interface": "modules/createPost/createPost.interface.iml.json",
+					"samples": "modules/createPost/createPost.samples.iml.json",
+					"scope": null
+				}
+			},
+			"getPost": {
+				"label": "Get a post",
+				"description": "Gets a post and its result on each network, with links to the live posts.",
+				"moduleType": "action",
+				"actionCrud": "read",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/getPost/getPost.communication.iml.json",
+					"staticParams": "modules/getPost/getPost.static-params.iml.json",
+					"mappableParams": "modules/getPost/getPost.mappable-params.iml.json",
+					"interface": "modules/getPost/getPost.interface.iml.json",
+					"samples": "modules/getPost/getPost.samples.iml.json",
+					"scope": null
+				}
+			},
+			"updatePost": {
+				"label": "Update a post",
+				"description": "Edits or reschedules a post that hasn’t gone out yet.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/updatePost/updatePost.communication.iml.json",
+					"staticParams": "modules/updatePost/updatePost.static-params.iml.json",
+					"mappableParams": "modules/updatePost/updatePost.mappable-params.iml.json",
+					"interface": "modules/updatePost/updatePost.interface.iml.json",
+					"samples": "modules/updatePost/updatePost.samples.iml.json",
+					"scope": null
+				}
+			},
+			"cancelPost": {
+				"label": "Cancel a post",
+				"description": "Cancels what hasn’t gone out yet. Networks it already went out on keep it.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/cancelPost/cancelPost.communication.iml.json",
+					"staticParams": "modules/cancelPost/cancelPost.static-params.iml.json",
+					"mappableParams": "modules/cancelPost/cancelPost.mappable-params.iml.json",
+					"interface": "modules/cancelPost/cancelPost.interface.iml.json",
+					"samples": "modules/cancelPost/cancelPost.samples.iml.json",
+					"scope": null
+				}
+			},
+			"retryPost": {
+				"label": "Retry a post",
+				"description": "Posts now on the networks where a post failed or was missed.",
+				"moduleType": "action",
+				"actionCrud": "update",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/retryPost/retryPost.communication.iml.json",
+					"staticParams": "modules/retryPost/retryPost.static-params.iml.json",
+					"mappableParams": "modules/retryPost/retryPost.mappable-params.iml.json",
+					"interface": "modules/retryPost/retryPost.interface.iml.json",
+					"samples": "modules/retryPost/retryPost.samples.iml.json",
+					"scope": null
+				}
+			},
+			"deletePost": {
+				"label": "Delete a post",
+				"description": "Deletes a post from SocialMCP, and from the networks too if you choose.",
+				"moduleType": "action",
+				"actionCrud": "delete",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/deletePost/deletePost.communication.iml.json",
+					"staticParams": "modules/deletePost/deletePost.static-params.iml.json",
+					"mappableParams": "modules/deletePost/deletePost.mappable-params.iml.json",
+					"interface": "modules/deletePost/deletePost.interface.iml.json",
+					"samples": "modules/deletePost/deletePost.samples.iml.json",
+					"scope": null
+				}
+			},
+			"searchPosts": {
+				"label": "Search posts",
+				"description": "Returns your posts, newest first, filtered by status and time.",
+				"moduleType": "search",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/searchPosts/searchPosts.communication.iml.json",
+					"staticParams": "modules/searchPosts/searchPosts.static-params.iml.json",
+					"mappableParams": "modules/searchPosts/searchPosts.mappable-params.iml.json",
+					"interface": "modules/searchPosts/searchPosts.interface.iml.json",
+					"samples": "modules/searchPosts/searchPosts.samples.iml.json",
+					"scope": null
+				}
+			},
+			"uploadMedia": {
+				"label": "Upload media",
+				"description": "Uploads an image file (JPG, PNG, WebP or GIF, up to 5 MB) to use in posts.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/uploadMedia/uploadMedia.communication.iml.json",
+					"staticParams": "modules/uploadMedia/uploadMedia.static-params.iml.json",
+					"mappableParams": "modules/uploadMedia/uploadMedia.mappable-params.iml.json",
+					"interface": "modules/uploadMedia/uploadMedia.interface.iml.json",
+					"samples": "modules/uploadMedia/uploadMedia.samples.iml.json",
+					"scope": null
+				}
+			},
+			"uploadMediaFromUrl": {
+				"label": "Upload media from a URL",
+				"description": "Adds an image or video (MP4 or MOV, up to 1 GB) from a link, to use in posts.",
+				"moduleType": "action",
+				"actionCrud": "create",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/uploadMediaFromUrl/uploadMediaFromUrl.communication.iml.json",
+					"staticParams": "modules/uploadMediaFromUrl/uploadMediaFromUrl.static-params.iml.json",
+					"mappableParams": "modules/uploadMediaFromUrl/uploadMediaFromUrl.mappable-params.iml.json",
+					"interface": "modules/uploadMediaFromUrl/uploadMediaFromUrl.interface.iml.json",
+					"samples": "modules/uploadMediaFromUrl/uploadMediaFromUrl.samples.iml.json",
+					"scope": null
+				}
+			},
+			"listAccounts": {
+				"label": "List accounts",
+				"description": "Returns the social accounts you’ve connected to SocialMCP.",
+				"moduleType": "search",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/listAccounts/listAccounts.communication.iml.json",
+					"staticParams": "modules/listAccounts/listAccounts.static-params.iml.json",
+					"mappableParams": "modules/listAccounts/listAccounts.mappable-params.iml.json",
+					"interface": "modules/listAccounts/listAccounts.interface.iml.json",
+					"samples": "modules/listAccounts/listAccounts.samples.iml.json",
+					"scope": null
+				}
+			},
+			"listNetworks": {
+				"label": "List networks",
+				"description": "Returns the networks you can post to, with their character and image limits.",
+				"moduleType": "search",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/listNetworks/listNetworks.communication.iml.json",
+					"staticParams": "modules/listNetworks/listNetworks.static-params.iml.json",
+					"mappableParams": "modules/listNetworks/listNetworks.mappable-params.iml.json",
+					"interface": "modules/listNetworks/listNetworks.interface.iml.json",
+					"samples": "modules/listNetworks/listNetworks.samples.iml.json",
+					"scope": null
+				}
+			},
+			"listOpenPostingSlots": {
+				"label": "List open posting slots",
+				"description": "Returns your open posting slots in a time range, and the accounts each is open on.",
+				"moduleType": "search",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/listOpenPostingSlots/listOpenPostingSlots.communication.iml.json",
+					"staticParams": "modules/listOpenPostingSlots/listOpenPostingSlots.static-params.iml.json",
+					"mappableParams": "modules/listOpenPostingSlots/listOpenPostingSlots.mappable-params.iml.json",
+					"interface": "modules/listOpenPostingSlots/listOpenPostingSlots.interface.iml.json",
+					"samples": "modules/listOpenPostingSlots/listOpenPostingSlots.samples.iml.json",
+					"scope": null
+				}
+			},
+			"makeApiCall": {
+				"label": "Make an API call",
+				"description": "Performs an arbitrary authorized API call to SocialMCP, for endpoints the other modules don’t cover.",
+				"moduleType": "universal",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "modules/makeApiCall/makeApiCall.communication.iml.json",
+					"staticParams": "modules/makeApiCall/makeApiCall.static-params.iml.json",
+					"mappableParams": "modules/makeApiCall/makeApiCall.mappable-params.iml.json",
+					"interface": "modules/makeApiCall/makeApiCall.interface.iml.json",
+					"samples": "modules/makeApiCall/makeApiCall.samples.iml.json",
+					"scope": null
+				}
+			}
+		},
+		"function": {},
+		"rpc": {
+			"listNetworks": {
+				"label": "List networks",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "rpcs/listNetworks/listNetworks.communication.iml.json",
+					"params": "rpcs/listNetworks/listNetworks.params.iml.json"
+				}
+			},
+			"listAccounts": {
+				"label": "List accounts",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "rpcs/listAccounts/listAccounts.communication.iml.json",
+					"params": "rpcs/listAccounts/listAccounts.params.iml.json"
+				}
+			},
+			"listOpenPostingSlots": {
+				"label": "List open posting slots",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "rpcs/listOpenPostingSlots/listOpenPostingSlots.communication.iml.json",
+					"params": "rpcs/listOpenPostingSlots/listOpenPostingSlots.params.iml.json"
+				}
+			},
+			"listPosts": {
+				"label": "List posts",
+				"connection": "socialmcp",
+				"altConnection": null,
+				"codeFiles": {
+					"communication": "rpcs/listPosts/listPosts.communication.iml.json",
+					"params": "rpcs/listPosts/listPosts.params.iml.json"
+				}
+			}
+		},
+		"webhook": {}
+	},
+	"origins": [
+		{
+			"label": "SocialMCP (Make)",
+			"baseUrl": "https://eu1.make.com/api",
+			"appId": "socialmcp-REPLACE",
+			"appVersion": 1,
+			"idMapping": {
+				"connection": [],
+				"module": [],
+				"function": [],
+				"rpc": [],
+				"webhook": []
+			},
+			"apikeyFile": ".secrets/apikey"
+		}
+	]
+}

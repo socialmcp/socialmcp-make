@@ -1,0 +1,175 @@
+[
+	{
+		"name": "id",
+		"type": "text",
+		"label": "Post ID"
+	},
+	{
+		"name": "status",
+		"type": "text",
+		"label": "Status"
+	},
+	{
+		"name": "kind",
+		"type": "text",
+		"label": "Kind"
+	},
+	{
+		"name": "parts",
+		"type": "array",
+		"label": "Parts",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "text",
+					"type": "text",
+					"label": "Text"
+				},
+				{
+					"name": "mediaIds",
+					"type": "array",
+					"label": "Media IDs",
+					"spec": {
+						"type": "text"
+					}
+				}
+			]
+		}
+	},
+	{
+		"name": "scheduledAt",
+		"type": "date",
+		"label": "Scheduled at"
+	},
+	{
+		"name": "slotAt",
+		"type": "date",
+		"label": "Posting slot"
+	},
+	{
+		"name": "splitFrom",
+		"type": "text",
+		"label": "Split from post ID"
+	},
+	{
+		"name": "publishedAt",
+		"type": "date",
+		"label": "Published at"
+	},
+	{
+		"name": "createdVia",
+		"type": "text",
+		"label": "Created via"
+	},
+	{
+		"name": "createdByAgent",
+		"type": "text",
+		"label": "Created by agent"
+	},
+	{
+		"name": "needsApproval",
+		"type": "boolean",
+		"label": "Needs approval"
+	},
+	{
+		"name": "targets",
+		"type": "array",
+		"label": "Networks",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "id",
+					"type": "text",
+					"label": "Target ID"
+				},
+				{
+					"name": "accountId",
+					"type": "text",
+					"label": "Account ID"
+				},
+				{
+					"name": "network",
+					"type": "text",
+					"label": "Network"
+				},
+				{
+					"name": "account",
+					"type": "text",
+					"label": "Account"
+				},
+				{
+					"name": "status",
+					"type": "text",
+					"label": "Status"
+				},
+				{
+					"name": "parts",
+					"type": "array",
+					"label": "Parts",
+					"spec": {
+						"type": "collection",
+						"spec": [
+							{
+								"name": "text",
+								"type": "text",
+								"label": "Text"
+							},
+							{
+								"name": "mediaIds",
+								"type": "array",
+								"label": "Media IDs",
+								"spec": {
+									"type": "text"
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "url",
+					"type": "url",
+					"label": "Live post URL"
+				},
+				{
+					"name": "partsPublished",
+					"type": "uinteger",
+					"label": "Parts published"
+				},
+				{
+					"name": "error",
+					"type": "collection",
+					"label": "Error",
+					"spec": [
+						{
+							"name": "code",
+							"type": "text",
+							"label": "Code"
+						},
+						{
+							"name": "message",
+							"type": "text",
+							"label": "Message"
+						}
+					]
+				},
+				{
+					"name": "attempts",
+					"type": "uinteger",
+					"label": "Attempts"
+				},
+				{
+					"name": "nextAttemptAt",
+					"type": "date",
+					"label": "Next attempt at"
+				},
+				{
+					"name": "publishedAt",
+					"type": "date",
+					"label": "Published at"
+				}
+			]
+		}
+	}
+]

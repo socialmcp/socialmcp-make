@@ -1,0 +1,25 @@
+{
+	"url": "/posts",
+	"method": "GET",
+	"qs": {
+		"status": "{{join(parameters.statuses, ',')}}",
+		"limit": 100
+	},
+	"response": {
+		"iterate": "{{body.posts}}",
+		"output": "{{item}}",
+		"trigger": {
+			"id": "{{item.id}}",
+			"date": "{{ifempty(item.publishedAt, item.scheduledAt)}}",
+			"type": "date",
+			"order": "desc"
+		},
+		"limit": "{{parameters.limit}}"
+	},
+	"pagination": {
+		"qs": {
+			"cursor": "{{body.nextCursor}}"
+		},
+		"condition": "{{body.nextCursor}}"
+	}
+}

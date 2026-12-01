@@ -1,0 +1,27 @@
+[
+	{
+		"name": "id",
+		"type": "text",
+		"label": "Network ID"
+	},
+	{
+		"name": "name",
+		"type": "text",
+		"label": "Name"
+	},
+	{
+		"name": "characterLimit",
+		"type": "uinteger",
+		"label": "Character limit"
+	},
+	{
+		"name": "threads",
+		"type": "boolean",
+		"label": "Takes threads"
+	},
+	{
+		"name": "maxImages",
+		"type": "uinteger",
+		"label": "Images per post"
+	}
+]

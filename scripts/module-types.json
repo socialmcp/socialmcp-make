@@ -1,0 +1,72 @@
+{
+	"watchPosts": {
+		"typeId": 1,
+		"moduleType": "trigger",
+		"actionCrud": null
+	},
+	"createPost": {
+		"typeId": 4,
+		"moduleType": "action",
+		"actionCrud": "create"
+	},
+	"getPost": {
+		"typeId": 4,
+		"moduleType": "action",
+		"actionCrud": "read"
+	},
+	"updatePost": {
+		"typeId": 4,
+		"moduleType": "action",
+		"actionCrud": "update"
+	},
+	"cancelPost": {
+		"typeId": 4,
+		"moduleType": "action",
+		"actionCrud": "update"
+	},
+	"retryPost": {
+		"typeId": 4,
+		"moduleType": "action",
+		"actionCrud": "update"
+	},
+	"deletePost": {
+		"typeId": 4,
+		"moduleType": "action",
+		"actionCrud": "delete"
+	},
+	"searchPosts": {
+		"typeId": 9,
+		"moduleType": "search",
+		"actionCrud": null
+	},
+	"uploadMedia": {
+		"typeId": 4,
+		"moduleType": "action",
+		"actionCrud": "create"
+	},
+	"uploadMediaFromUrl": {
+		"typeId": 4,
+		"moduleType": "action",
+		"actionCrud": "create"
+	},
+	"listAccounts": {
+		"typeId": 9,
+		"moduleType": "search",
+		"actionCrud": null
+	},
+	"listNetworks": {
+		"typeId": 9,
+		"moduleType": "search",
+		"actionCrud": null
+	},
+	"listOpenPostingSlots": {
+		"typeId": 9,
+		"moduleType": "search",
+		"actionCrud": null
+	},
+	"makeApiCall": {
+		"typeId": 12,
+		"moduleType": "universal",
+		"actionCrud": null
+	}
+}

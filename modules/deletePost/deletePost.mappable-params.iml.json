@@ -1,0 +1,18 @@
+[
+	{
+		"name": "postId",
+		"type": "select",
+		"label": "Post ID",
+		"required": true,
+		"options": "rpc://listPosts",
+		"mappable": true,
+		"help": "The post to delete."
+	},
+	{
+		"name": "fromNetworks",
+		"type": "boolean",
+		"label": "Delete from networks",
+		"default": false,
+		"help": "Also delete the live post on X, LinkedIn and the other networks it went out on. If off, it stays live there and is only removed from SocialMCP."
+	}
+]

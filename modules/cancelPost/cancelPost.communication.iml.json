@@ -1,0 +1,7 @@
+{
+	"url": "/posts/{{parameters.postId}}/cancel",
+	"method": "POST",
+	"response": {
+		"output": "{{body}}"
+	}
+}

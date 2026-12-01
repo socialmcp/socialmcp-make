@@ -1,0 +1,43 @@
+{
+	"id": "pst_7k2m9q4x8r1t5v3w6y0z",
+	"status": "publishing",
+	"kind": "post",
+	"parts": [
+		{
+			"text": "Shipped dark mode today. Took 3 tries to get the contrast right.",
+			"mediaIds": [
+				"med_3f8k2m9q4x8r1t5v3w6y"
+			]
+		}
+	],
+	"scheduledAt": "2026-12-24T09:00:00.000Z",
+	"slotAt": null,
+	"splitFrom": null,
+	"publishedAt": null,
+	"createdVia": "api",
+	"createdByAgent": null,
+	"needsApproval": false,
+	"targets": [
+		{
+			"id": "tgt_2m9q4x8r1t5v3w6y0z7k",
+			"accountId": "acc_9q4x8r1t5v3w6y0z7k2m",
+			"network": "x",
+			"account": "yourname",
+			"status": "publishing",
+			"parts": [
+				{
+					"text": "Shipped dark mode today. Took 3 tries to get the contrast right.",
+					"mediaIds": [
+						"med_3f8k2m9q4x8r1t5v3w6y"
+					]
+				}
+			],
+			"url": null,
+			"partsPublished": 0,
+			"error": null,
+			"attempts": 2,
+			"nextAttemptAt": null,
+			"publishedAt": null
+		}
+	]
+}

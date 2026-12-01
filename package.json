@@ -1,0 +1,18 @@
+{
+  "name": "socialmcp-make",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SocialMCP custom app for Make (make.com): source, checks and deploy script.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "replay": "node scripts/replay.mjs",
+    "test": "node scripts/validate.mjs && node scripts/replay.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "@makehq/sdk": "1.8.1"
+  }
+}

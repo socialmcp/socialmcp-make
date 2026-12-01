@@ -1,0 +1,7 @@
+{
+	"id": "x",
+	"name": "X",
+	"characterLimit": 280,
+	"threads": true,
+	"maxImages": 4
+}

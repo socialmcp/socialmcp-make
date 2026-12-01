@@ -1,0 +1,52 @@
+[
+	{
+		"name": "id",
+		"type": "text",
+		"label": "Media ID"
+	},
+	{
+		"name": "mime",
+		"type": "text",
+		"label": "MIME type"
+	},
+	{
+		"name": "size",
+		"type": "uinteger",
+		"label": "Size (bytes)"
+	},
+	{
+		"name": "alt",
+		"type": "text",
+		"label": "Alt text"
+	},
+	{
+		"name": "durationSeconds",
+		"type": "number",
+		"label": "Duration (seconds)"
+	},
+	{
+		"name": "width",
+		"type": "uinteger",
+		"label": "Width"
+	},
+	{
+		"name": "height",
+		"type": "uinteger",
+		"label": "Height"
+	},
+	{
+		"name": "frameRate",
+		"type": "number",
+		"label": "Frame rate"
+	},
+	{
+		"name": "videoCodec",
+		"type": "text",
+		"label": "Video codec"
+	},
+	{
+		"name": "audioCodec",
+		"type": "text",
+		"label": "Audio codec"
+	}
+]

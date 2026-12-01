@@ -1,0 +1,10 @@
+[
+	{
+		"name": "apiKey",
+		"type": "password",
+		"label": "API key",
+		"required": true,
+		"editable": true,
+		"help": "Create a key in SocialMCP under [Settings, Developers](https://getsocialmcp.com/app/settings?section=developers). It starts with `smcp_`."
+	}
+]

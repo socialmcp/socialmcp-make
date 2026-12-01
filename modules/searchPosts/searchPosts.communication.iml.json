@@ -1,0 +1,21 @@
+{
+	"url": "/posts",
+	"method": "GET",
+	"qs": {
+		"status": "{{join(parameters.status, ',')}}",
+		"from": "{{parameters.from}}",
+		"to": "{{parameters.to}}",
+		"limit": 100
+	},
+	"response": {
+		"iterate": "{{body.posts}}",
+		"output": "{{item}}",
+		"limit": "{{parameters.limit}}"
+	},
+	"pagination": {
+		"qs": {
+			"cursor": "{{body.nextCursor}}"
+		},
+		"condition": "{{body.nextCursor}}"
+	}
+}

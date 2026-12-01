@@ -1,0 +1,13 @@
+{
+	"url": "/posting-times/open",
+	"method": "GET",
+	"qs": {
+		"from": "{{parameters.from}}",
+		"to": "{{parameters.to}}"
+	},
+	"response": {
+		"iterate": "{{body.open}}",
+		"output": "{{item}}",
+		"limit": "{{parameters.limit}}"
+	}
+}

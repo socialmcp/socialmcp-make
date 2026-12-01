@@ -1,0 +1,63 @@
+[
+	{
+		"name": "status",
+		"type": "select",
+		"label": "Status",
+		"multiple": true,
+		"options": [
+			{
+				"label": "Scheduled",
+				"value": "scheduled"
+			},
+			{
+				"label": "Publishing",
+				"value": "publishing"
+			},
+			{
+				"label": "Published",
+				"value": "published"
+			},
+			{
+				"label": "Partly published",
+				"value": "partial"
+			},
+			{
+				"label": "Failed",
+				"value": "failed"
+			},
+			{
+				"label": "Missed",
+				"value": "missed"
+			},
+			{
+				"label": "Canceled",
+				"value": "canceled"
+			}
+		],
+		"help": "Only posts with these statuses. Leave empty for all."
+	},
+	{
+		"name": "from",
+		"type": "date",
+		"label": "From",
+		"help": "Only posts scheduled at or after this time. With a **From** time, the earliest come first."
+	},
+	{
+		"name": "to",
+		"type": "date",
+		"label": "To",
+		"help": "Only posts scheduled before this time."
+	},
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Limit",
+		"required": true,
+		"default": 10,
+		"validate": {
+			"min": 1,
+			"max": 3200
+		},
+		"help": "The most posts to return."
+	}
+]

@@ -3,6 +3,7 @@
 	"method": "GET",
 	"qs": {
 		"status": "{{join(parameters.statuses, ',')}}",
+		"updatedSince": "{{ifempty(data.lastDate, '1970-01-01T00:00:00.000Z')}}",
 		"limit": 100
 	},
 	"response": {
@@ -10,9 +11,9 @@
 		"output": "{{item}}",
 		"trigger": {
 			"id": "{{item.id}}",
-			"date": "{{ifempty(item.publishedAt, item.scheduledAt)}}",
+			"date": "{{item.updatedAt}}",
 			"type": "date",
-			"order": "desc"
+			"order": "asc"
 		},
 		"limit": "{{parameters.limit}}"
 	},

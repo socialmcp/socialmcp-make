@@ -1,9 +1,22 @@
 {
+	"url": "/posts",
+	"method": "GET",
+	"qs": {
+		"status": "{{join(parameters.statuses, ',')}}",
+		"limit": 100
+	},
 	"response": {
+		"iterate": "{{body.posts}}",
 		"limit": 300,
 		"output": {
 			"label": "{{substring(item.parts[1].text, 0, 60) + ' (' + item.status + ')'}}",
-			"date": "{{ifempty(item.publishedAt, item.scheduledAt)}}"
+			"date": "{{item.updatedAt}}"
 		}
+	},
+	"pagination": {
+		"qs": {
+			"cursor": "{{body.nextCursor}}"
+		},
+		"condition": "{{body.nextCursor}}"
 	}
 }

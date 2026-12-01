@@ -102,8 +102,9 @@ function makeError(res, errorBlock = base.response.error) {
 }
 
 /** Runs a component the way Make would: request, pagination, iterate, limit, output. */
-async function execute(comm, parameters, { inheritBase = true, pageSize } = {}) {
-  const ctx = { parameters, connection }
+async function execute(comm, parameters, { inheritBase = true, pageSize, data } = {}) {
+  // data: a polling trigger's state from its last run ({ lastDate, lastId }), as Make passes it.
+  const ctx = { parameters, connection, data: data ?? {} }
   const req = buildRequest(comm, ctx, { inheritBase })
   if (pageSize) req.qs.limit = pageSize // only to force several pages in the replay
   const r = req.response ?? {}
@@ -311,8 +312,48 @@ ok(watch.request.qs.status === 'canceled' && watch.bundles.some((b) => b.id === 
 ok(watch.triggers.every((t) => t.id && !Number.isNaN(Date.parse(t.date))), `Watch posts: every bundle has a trigger id and date (${JSON.stringify(watch.triggers[0])})`)
 const watchPub = await runModule('watchPosts', { statuses: ['published', 'partial', 'failed', 'missed'], limit: 10 })
 ok(!watchPub.error && watchPub.request.qs.status === 'published,partial,failed,missed', `Watch posts for every outcome: ${watchPub.bundles.length} bundle(s)`)
-const ep = await execute({ ...watchComm, response: { ...watchComm.response, ...epoch.response, limit: epoch.response.limit } }, { statuses: ['canceled'] })
-ok(ep.bundles.every((o) => typeof o.label === 'string' && !Number.isNaN(Date.parse(o.date))), `Epoch ("Choose where to start") options: ${JSON.stringify(ep.bundles[0])}`)
+const ep = await execute(epoch.url ? epoch : { ...watchComm, response: { ...watchComm.response, ...epoch.response, limit: epoch.response.limit } }, { statuses: ['canceled'] })
+ok(!ep.error && ep.bundles.length > 0 && ep.bundles.every((o) => typeof o.label === 'string' && !Number.isNaN(Date.parse(o.date))), `Epoch ("Choose where to start") options: ${JSON.stringify(ep.bundles[0])}`)
+ok(ep.bundles.every((o, i, a) => i === 0 || a[i - 1].date >= o.date), 'Epoch lists the most recently changed first')
+
+/**
+ * One run of the Watch posts trigger the way Make runs it: the request gets the state of the last run
+ * (data.lastDate), Make drops what it already processed (older than the state, or the state's own item),
+ * and the state moves to the last bundle (order asc: the most recently changed).
+ */
+async function poll(state, parameters) {
+  const r = await runModule('watchPosts', parameters, { data: state ? { lastDate: state.date, lastId: state.id } : {} })
+  if (r.error) return { error: r.error, ids: [], state, request: r.request }
+  const fresh = r.bundles
+    .map((b, i) => ({ b, t: r.triggers[i] }))
+    .filter(({ t }) => !state || t.date > state.date || (t.date === state.date && t.id !== state.id))
+  const next = fresh.length ? { id: fresh.at(-1).t.id, date: fresh.at(-1).t.date } : state
+  return { ids: fresh.map(({ b }) => b.id), bundles: fresh.map(({ b }) => b), state: next, request: r.request }
+}
+
+// A post whose outcome comes after a later post was already seen is still caught. Here: two posts, the
+// early one scheduled first; the later one is canceled and seen, then the early one is canceled.
+const early = track(await runModule('createPost', { content: 'text', text: `Make replay ${Date.now()}: early post.`, target: 'accounts', accounts: [accountId], when: 'schedule', scheduledAt: at(40) }))
+const late = track(await runModule('createPost', { content: 'text', text: `Make replay ${Date.now()}: late post.`, target: 'accounts', accounts: [accountId], when: 'schedule', scheduledAt: at(41) }))
+const watchFor = { statuses: ['canceled'], limit: 10 }
+let state = { id: '', date: new Date(Date.now() - 1000).toISOString() } // "Since a specific date": just now
+await runModule('cancelPost', { postId: late.bundles[0].id })
+const run1 = await poll(state, watchFor)
+ok(run1.ids.includes(late.bundles[0].id) && !run1.ids.includes(early.bundles[0].id), `Watch posts run 1 sees the later post canceled first (${run1.ids.join(', ')})`)
+ok(run1.request.qs.updatedSince === state.date, `Watch posts asks for posts changed since the last run (updatedSince=${run1.request.qs.updatedSince})`)
+const seenLate = run1.bundles.find((b) => b.id === late.bundles[0].id)
+state = run1.state
+await runModule('cancelPost', { postId: early.bundles[0].id })
+const run2 = await poll(state, watchFor)
+ok(run2.ids.includes(early.bundles[0].id) && !run2.ids.includes(late.bundles[0].id), `Watch posts run 2 still catches the earlier post that changed after the later one was seen (${run2.ids.join(', ')})`)
+const earlyNow = run2.bundles.find((b) => b.id === early.bundles[0].id)
+const oldDate = (p) => p.publishedAt ?? p.scheduledAt
+ok(earlyNow && seenLate && oldDate(earlyNow) < oldDate(seenLate) && earlyNow.updatedAt > seenLate.updatedAt,
+  'dated by publishedAt/scheduledAt (the old trigger) that post would have been skipped; by updatedAt it is newer')
+const run3 = await poll(run2.state, watchFor)
+ok(!run3.error && run3.ids.length === 0, `Watch posts run 3 with nothing new returns nothing again (${run3.ids.join(', ') || 'none'})`)
+const first = await poll(undefined, { statuses: ['canceled'], limit: 1 })
+ok(!first.error && first.request.qs.updatedSince === '1970-01-01T00:00:00.000Z' && first.ids.length === 1, 'Watch posts with no state yet starts from the oldest change, one bundle at a limit of 1')
 
 for (const postId of created) {
   const d = await runModule('deletePost', { postId, fromNetworks: false })

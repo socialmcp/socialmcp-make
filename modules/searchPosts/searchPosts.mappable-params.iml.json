@@ -49,6 +49,12 @@
 		"help": "Only posts scheduled before this time."
 	},
 	{
+		"name": "updatedSince",
+		"type": "date",
+		"label": "Updated since",
+		"help": "Only posts that changed at or after this time: published, failed, edited or moved. The least recently changed come first. Map the **Updated at** of the last post you handled to catch everything since."
+	},
+	{
 		"name": "limit",
 		"type": "uinteger",
 		"label": "Limit",

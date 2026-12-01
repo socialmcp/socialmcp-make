@@ -26,7 +26,7 @@
 				"value": "missed"
 			}
 		],
-		"help": "Which outcomes start the scenario. **Partly published** means it went live on some networks but not all."
+		"help": "Which outcomes start the scenario. **Partly published** means it went live on some networks but not all. A post that fails or finishes late, after later posts, is still caught."
 	},
 	{
 		"name": "limit",

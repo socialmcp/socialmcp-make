@@ -19,14 +19,14 @@ it with `GET /me` and shows the account's email on the connection. Every request
 
 | Group | Module | What it does | API |
 |---|---|---|---|
-| Posts | **Watch posts** (polling trigger) | Triggers when a post goes live, partly goes live, fails or is missed | `GET /posts?status=…` |
+| Posts | **Watch posts** (polling trigger) | Triggers when a post goes live, partly goes live, fails or is missed | `GET /posts?updatedSince=…&status=…` |
 | | **Create a post** | A single post or a thread; to your default networks, chosen networks or chosen accounts; now, at a time, in the next posting slot or a slot you pick; a different version per network; media IDs | `POST /posts` |
 | | **Get a post** | A post and its result on each network, with links to the live posts | `GET /posts/{id}` |
 | | **Update a post** | New text or media, or a new time or posting slot, for a post that hasn't gone out | `PATCH /posts/{id}` |
 | | **Cancel a post** | Cancels what hasn't gone out | `POST /posts/{id}/cancel` |
 | | **Retry a post** | Posts now where it failed or was missed | `POST /posts/{id}/retry` |
 | | **Delete a post** | From SocialMCP, and from the networks if you choose | `DELETE /posts/{id}` |
-| | **Search posts** | Filter by status and time, with paging | `GET /posts` |
+| | **Search posts** | Filter by status, scheduled time or when posts last changed, with paging | `GET /posts` |
 | Media | **Upload media** | An image file (JPG, PNG, WebP, GIF, up to 5 MB) | `POST /media` (multipart) |
 | | **Upload media from a URL** | An image, or a video (MP4 or MOV, up to 1 GB), from a link | `POST /media` (JSON) |
 | Accounts and posting slots | **List accounts** | Your connected social accounts | `GET /accounts` |
@@ -36,6 +36,13 @@ it with `GET /me` and shows the account's email on the connection. Every request
 
 Dropdowns for networks, accounts, posts and posting slots load live from your SocialMCP account (RPCs
 `listNetworks`, `listAccounts`, `listPosts`, `listOpenPostingSlots`); each can be switched to mapping.
+
+### Watch posts never skips a late outcome
+
+Each run asks for the posts that changed since the last one (`updatedSince`, from Make's trigger state),
+oldest change first, and dates each bundle by the post's `updatedAt`. So a post that fails after
+SocialMCP's own retries, is missed, or finishes on its last network after later posts were already seen
+still starts the scenario, with the status you chose.
 
 ### Never posts twice
 
@@ -59,12 +66,6 @@ or another post on that account too close in time), which Make waiting and retry
   goes in by link (**Upload media from a URL**, which takes Dropbox and Google Drive share links as they
   are). **Upload media** takes images up to 5 MB. **Make an API call** can start an upload, but can't send
   the parts.
-- **Watch posts** dates each post by `publishedAt` (when its *first* network took it), or its scheduled
-  time for failed and missed posts, because the API has no time for when a post reached its final status.
-  A post that reaches its outcome after a later post was already seen is dated before it and skipped: a
-  failure after SocialMCP's own retries (up to about 40 minutes, longer for network limits), a missed
-  post, or a post on several networks where one network is still retrying. Fixing this needs the API to
-  return when a post's status last changed (for example `updatedAt`), which the trigger would then use.
 - TikTok settings and other dashboard-only calls aren't in the app.
 
 ## Layout

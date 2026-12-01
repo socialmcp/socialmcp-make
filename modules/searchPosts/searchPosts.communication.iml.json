@@ -5,6 +5,7 @@
 		"status": "{{join(parameters.status, ',')}}",
 		"from": "{{parameters.from}}",
 		"to": "{{parameters.to}}",
+		"updatedSince": "{{parameters.updatedSince}}",
 		"limit": 100
 	},
 	"response": {

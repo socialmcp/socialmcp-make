@@ -58,6 +58,11 @@
 		"label": "Published at"
 	},
 	{
+		"name": "updatedAt",
+		"type": "date",
+		"label": "Updated at"
+	},
+	{
 		"name": "createdVia",
 		"type": "text",
 		"label": "Created via"

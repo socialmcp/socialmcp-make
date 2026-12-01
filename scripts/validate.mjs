@@ -267,6 +267,20 @@ for (const [name, m] of Object.entries(app.components.module)) {
       const ep = readJson(m.codeFiles.epoch)
       if (!ep.response?.output?.label || typeof ep.response?.limit !== 'number' || ep.response.limit > 300) err(w, 'epoch needs output.label and a static limit of at most 300')
       checkIml(`${w} epoch`, ep, { kind: 'module', paramNames: names })
+      if (ep.url) {
+        const op = findOp(ep.method ?? 'GET', ep.url)
+        if (!op) err(`${w} epoch`, `${ep.method} ${ep.url} is not an operation in openapi.json`)
+        else checkQs(`${w} epoch`, ep, op)
+        if (!ep.response?.iterate) err(`${w} epoch`, 'an epoch with its own request needs response.iterate')
+      }
+    }
+    // A post's outcome can arrive long after later posts were seen (a failure after retries, a slow network).
+    // A trigger dated by anything but the time the post last changed would skip it, so: ask the API for
+    // what changed since the last run, date each item by updatedAt, oldest first.
+    if (comm.url === '/posts') {
+      if (t?.date !== '{{item.updatedAt}}') err(w, 'a posts trigger must be dated by {{item.updatedAt}}')
+      if (t?.order !== 'asc') err(w, 'a posts trigger must be order asc (updatedSince lists the least recently changed first)')
+      if (!/data\.lastDate/.test(comm.qs?.updatedSince ?? '')) err(w, 'a posts trigger must send updatedSince from data.lastDate')
     }
   }
 
@@ -314,6 +328,16 @@ for (const [name, m] of Object.entries(app.components.module)) {
 
   const iface = readJson(m.codeFiles.interface)
   checkInterface(`${w} interface`, iface)
+  // Every field the API returns for this module's item is in its interface (so new fields like updatedAt show).
+  if (m.moduleType !== 'universal') {
+    const op = findOp(comm.method, comm.url.replace(/\{\{[^}]+\}\}/g, 'X'))
+    const success = op && Object.keys(op.op.responses).find((s) => s.startsWith('2'))
+    let item = op && resolveSchema(op.op.responses[success]?.content?.['application/json']?.schema)
+    const key = /^\{\{body\.([A-Za-z]+)\}\}$/.exec(comm.response?.iterate ?? '')?.[1]
+    if (item && key) item = resolveSchema(item.properties?.[key]?.items)
+    const names = new Set(iface.map((f) => f.name))
+    for (const prop of Object.keys(item?.properties ?? {})) if (!names.has(prop)) err(`${w} interface`, `the API returns ${prop}, which the interface doesn't list`)
+  }
   const sample = readJson(m.codeFiles.samples)
   checkAgainstInterface(`${w} sample`, sample, iface, err)
 }

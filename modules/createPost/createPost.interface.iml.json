@@ -33,6 +33,23 @@
 					"spec": {
 						"type": "text"
 					}
+				},
+				{
+					"name": "article",
+					"type": "collection",
+					"label": "X Article",
+					"spec": [
+						{
+							"name": "title",
+							"type": "text",
+							"label": "Title"
+						},
+						{
+							"name": "cover",
+							"type": "text",
+							"label": "Cover media ID"
+						}
+					]
 				}
 			]
 		}
@@ -128,6 +145,23 @@
 								"spec": {
 									"type": "text"
 								}
+							},
+							{
+								"name": "article",
+								"type": "collection",
+								"label": "X Article",
+								"spec": [
+									{
+										"name": "title",
+										"type": "text",
+										"label": "Title"
+									},
+									{
+										"name": "cover",
+										"type": "text",
+										"label": "Cover media ID"
+									}
+								]
 							}
 						]
 					}
@@ -219,6 +253,23 @@
 								"spec": {
 									"type": "text"
 								}
+							},
+							{
+								"name": "article",
+								"type": "collection",
+								"label": "X Article",
+								"spec": [
+									{
+										"name": "title",
+										"type": "text",
+										"label": "Title"
+									},
+									{
+										"name": "cover",
+										"type": "text",
+										"label": "Cover media ID"
+									}
+								]
 							}
 						]
 					}
@@ -314,6 +365,23 @@
 											"spec": {
 												"type": "text"
 											}
+										},
+										{
+											"name": "article",
+											"type": "collection",
+											"label": "X Article",
+											"spec": [
+												{
+													"name": "title",
+													"type": "text",
+													"label": "Title"
+												},
+												{
+													"name": "cover",
+													"type": "text",
+													"label": "Cover media ID"
+												}
+											]
 										}
 									]
 								}

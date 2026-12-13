@@ -5,7 +5,7 @@
 		"label": "Content",
 		"required": true,
 		"default": "text",
-		"help": "A **Single post**, or a **Thread** of several parts. Networks that don’t take threads (like LinkedIn) get the parts combined into one post, or only the first part if you chose that in SocialMCP Settings.",
+		"help": "A **Single post**, a **Thread** of several parts, or an **X Article**: a long-form post on X with a title, written in Markdown (for X accounts with X Premium; post it to X only, or give the other networks their own version). Networks that don’t take threads (like LinkedIn) get the parts combined into one post, or only the first part if you chose that in SocialMCP Settings.",
 		"options": [
 			{
 				"label": "Single post",
@@ -28,7 +28,7 @@
 							"label": "Media ID"
 						},
 						"validate": {
-							"maxItems": 10
+							"maxItems": 25
 						},
 						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 					}
@@ -65,12 +65,42 @@
 									"label": "Media ID"
 								},
 								"validate": {
-									"maxItems": 10
+									"maxItems": 25
 								},
 								"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 							}
 						],
 						"help": "One item per post in the thread, up to 25. Networks that don’t take threads (like LinkedIn) get the parts combined into one post, or only the first part if you chose that in SocialMCP Settings."
+					}
+				]
+			},
+			{
+				"label": "X Article",
+				"value": "article",
+				"nested": [
+					{
+						"name": "articleTitle",
+						"type": "text",
+						"label": "Title",
+						"required": true,
+						"validate": {
+							"max": 300
+						},
+						"help": "The Article’s title, up to 300 characters."
+					},
+					{
+						"name": "articleText",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"required": true,
+						"help": "The Article in Markdown: `#` and `##` headings, `**bold**`, `*italic*`, links, lists, `>` quotes, code blocks and tables. An uploaded image goes on its own line as `![description](media ID)`."
+					},
+					{
+						"name": "articleCover",
+						"type": "text",
+						"label": "Cover media ID",
+						"help": "The cover image: an ID from the **Upload media** or **Upload media from a URL** module."
 					}
 				]
 			}
@@ -198,7 +228,7 @@
 							"label": "Media ID"
 						},
 						"validate": {
-							"maxItems": 10
+							"maxItems": 25
 						},
 						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 					}
@@ -264,7 +294,7 @@
 							"label": "Media ID"
 						},
 						"validate": {
-							"maxItems": 10
+							"maxItems": 25
 						},
 						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 					}
@@ -297,7 +327,7 @@
 							"label": "Media ID"
 						},
 						"validate": {
-							"maxItems": 10
+							"maxItems": 25
 						},
 						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 					}
@@ -330,7 +360,7 @@
 							"label": "Media ID"
 						},
 						"validate": {
-							"maxItems": 10
+							"maxItems": 25
 						},
 						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 					}
@@ -363,7 +393,7 @@
 							"label": "Media ID"
 						},
 						"validate": {
-							"maxItems": 10
+							"maxItems": 25
 						},
 						"help": "IDs from the **Upload media** or **Upload media from a URL** module: up to 4 images on X and Bluesky, up to 20 on LinkedIn, or one video."
 					}

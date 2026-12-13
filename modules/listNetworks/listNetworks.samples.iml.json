@@ -3,5 +3,7 @@
 	"name": "X",
 	"characterLimit": 280,
 	"threads": true,
-	"maxImages": 4
+	"maxImages": 4,
+	"documents": false,
+	"articles": true
 }

@@ -303,7 +303,7 @@ for (const [name, m] of Object.entries(app.components.module)) {
         if (!schema) err(w, `${op.method} ${op.path} takes no ${wanted} body`)
         else for (const k of Object.keys(comm.body)) if (!(k in (schema.properties ?? {}))) err(w, `body field ${k} is not in the ${wanted} schema`)
       }
-      // Array limits on per-network versions follow the API (LinkedIn takes up to 20 images, others 10).
+      // Array limits on per-network versions follow the API (LinkedIn takes up to 20 images; the others follow the API's limit).
       const bodySchema = resolveSchema(op.op.requestBody?.content?.['application/json']?.schema)
       const overridesParam = mappables.find((p) => p.name === 'overrides')
       const overridesSchema = bodySchema?.properties?.overrides?.properties

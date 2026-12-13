@@ -2,7 +2,7 @@
 	"url": "/posts",
 	"method": "POST",
 	"body": {
-		"parts": "{{if(parameters.content == 'thread', parameters.parts, parseJSON('[{\"text\":' + createJSON(ifempty(parameters.text, '')) + if(length(ifempty(parameters.mediaIds, '')) > 0, ',\"mediaIds\":' + createJSON(parameters.mediaIds), '') + '}]'))}}",
+		"parts": "{{if(parameters.content == 'thread', parameters.parts, if(parameters.content == 'article', parseJSON('[{\"text\":' + createJSON(ifempty(parameters.articleText, '')) + ',\"article\":{\"title\":' + createJSON(ifempty(parameters.articleTitle, '')) + if(length(ifempty(parameters.articleCover, '')) > 0, ',\"cover\":' + createJSON(parameters.articleCover), '') + '}' + '}]'), parseJSON('[{\"text\":' + createJSON(ifempty(parameters.text, '')) + if(length(ifempty(parameters.mediaIds, '')) > 0, ',\"mediaIds\":' + createJSON(parameters.mediaIds), '') + '}]')))}}",
 		"networks": "{{if(parameters.target == 'networks', ifempty(parameters.networks, parseJSON('[]')), undefined)}}",
 		"accounts": "{{if(parameters.target == 'accounts', ifempty(parameters.accounts, parseJSON('[]')), undefined)}}",
 		"scheduledAt": "{{parameters.scheduledAt}}",

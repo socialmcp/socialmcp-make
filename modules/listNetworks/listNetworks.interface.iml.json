@@ -23,5 +23,15 @@
 		"name": "maxImages",
 		"type": "uinteger",
 		"label": "Images per post"
+	},
+	{
+		"name": "documents",
+		"type": "boolean",
+		"label": "Takes PDF documents"
+	},
+	{
+		"name": "articles",
+		"type": "boolean",
+		"label": "Has Articles"
 	}
 ]

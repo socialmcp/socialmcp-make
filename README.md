@@ -20,7 +20,7 @@ it with `GET /me` and shows the account's email on the connection. Every request
 | Group | Module | What it does | API |
 |---|---|---|---|
 | Posts | **Watch posts** (polling trigger) | Triggers when a post goes live, partly goes live, fails or is missed | `GET /posts?updatedSince=…&status=…` |
-| | **Create a post** | A single post or a thread; to your default networks, chosen networks or chosen accounts; now, at a time, in the next posting slot or a slot you pick; a different version per network; media IDs | `POST /posts` |
+| | **Create a post** | A single post, a thread or an X Article; to your default networks, chosen networks or chosen accounts; now, at a time, in the next posting slot or a slot you pick; a different version per network; media IDs | `POST /posts` |
 | | **Get a post** | A post and its result on each network, with links to the live posts | `GET /posts/{id}` |
 | | **Update a post** | New text or media, or a new time or posting slot, for a post that hasn't gone out | `PATCH /posts/{id}` |
 | | **Cancel a post** | Cancels what hasn't gone out | `POST /posts/{id}/cancel` |
@@ -36,6 +36,15 @@ it with `GET /me` and shows the account's email on the connection. Every request
 
 Dropdowns for networks, accounts, posts and posting slots load live from your SocialMCP account (RPCs
 `listNetworks`, `listAccounts`, `listPosts`, `listOpenPostingSlots`); each can be switched to mapping.
+
+### X Articles
+
+In **Create a post**, set Content to **X Article** to publish a long-form post on X: a **Title**, the
+**Text** in Markdown (headings, bold, lists, quotes, code blocks, tables), and an optional **Cover media
+ID** from **Upload media**. For example, map an AI module's Markdown output into Text. Articles go to X
+only, on accounts with X Premium, so set Post to → Networks → X, or give the other networks their own
+version under Per-network versions. **List networks** says which networks have Articles, and **List
+accounts** which X accounts can publish them.
 
 ### Watch posts never skips a late outcome
 

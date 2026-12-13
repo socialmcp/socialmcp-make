@@ -264,6 +264,14 @@ ok(nextReq.body.postingTime === 'next' && !('scheduledAt' in nextReq.body) && !(
 const nowReq = buildRequest(mod('createPost').comm, { parameters: { content: 'text', text: 'Now "quoted" \\ text', target: 'default', when: 'now' }, connection })
 ok(JSON.stringify(nowReq.body.parts) === JSON.stringify([{ text: 'Now "quoted" \\ text' }]) && !('postingTime' in nowReq.body), 'Post now sends no time; quotes and backslashes survive the single-part JSON (request built, not sent)')
 
+// An X Article needs an X account with a subscription, so it is checked as a request only (never sent).
+const articleReq = buildRequest(mod('createPost').comm, { parameters: { content: 'article', articleTitle: 'A "quoted" title', articleText: '## Why\n\nIt was **slow**.', articleCover: 'med_cover', target: 'networks', networks: ['x'], when: 'now' }, connection })
+ok(JSON.stringify(articleReq.body.parts) === JSON.stringify([{ text: '## Why\n\nIt was **slow**.', article: { title: 'A "quoted" title', cover: 'med_cover' } }]), 'X Article sends one part with its Markdown text, title and cover (request built, not sent)')
+const articleNoCover = buildRequest(mod('createPost').comm, { parameters: { content: 'article', articleTitle: 'No cover', articleText: 'Body', target: 'default', when: 'now' }, connection })
+ok(JSON.stringify(articleNoCover.body.parts) === JSON.stringify([{ text: 'Body', article: { title: 'No cover' } }]), 'X Article with no cover sends no cover field (request built, not sent)')
+const articleUpd = buildRequest(mod('updatePost').comm, { parameters: { postId: 'pst_1', content: 'article', articleTitle: 'New title', articleText: 'New body' }, connection })
+ok(JSON.stringify(articleUpd.body.parts) === JSON.stringify([{ text: 'New body', article: { title: 'New title' } }]), 'Update a post as an X Article sends the new title beside the new text (request built, not sent)')
+
 // Chosen networks or accounts that map to nothing must never fall back to the default networks.
 for (const [target, empty] of [['networks', []], ['networks', ''], ['networks', undefined], ['accounts', []], ['accounts', '']]) {
   const params = { content: 'text', text: `Make replay ${Date.now()}: empty ${target}.`, target, [target]: empty, when: 'schedule', scheduledAt: at(37, 11) }

@@ -10,7 +10,8 @@
 	"x": {
 		"subscription": null,
 		"longPosts": "auto",
-		"allowsLongPosts": false
+		"allowsLongPosts": false,
+		"allowsArticles": false
 	},
 	"postingTimes": [
 		{

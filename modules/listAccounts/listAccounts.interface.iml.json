@@ -58,6 +58,11 @@
 				"name": "allowsLongPosts",
 				"type": "boolean",
 				"label": "Allows long posts"
+			},
+			{
+				"name": "allowsArticles",
+				"type": "boolean",
+				"label": "Allows Articles"
 			}
 		]
 	},
